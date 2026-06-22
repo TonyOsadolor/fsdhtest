@@ -18,5 +18,19 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->reportable(function (Throwable $e) {
+            // Log the exception or perform any other reporting logic here
+            // logger()->error($e);
+        });
+
+        $exceptions->renderable(function (Throwable $e, $request) {
+            // Customize the response for specific exceptions if needed
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'status' => false,
+                    'message' => $e->getMessage(),
+                    'data' => null,
+                ], $e->getCode() ?: 500);
+            }
+        });
     })->create();
