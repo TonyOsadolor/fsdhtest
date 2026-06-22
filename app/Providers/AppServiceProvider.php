@@ -11,7 +11,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Bind the AuthServiceInterface to its implementation
+        $this->app->bind(
+            \App\Contracts\V1\Auth\AuthServiceInterface::class,
+            \App\Services\V1\Auth\AuthService::class
+        );
     }
 
     /**

@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\V1\Auth\AuthController;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -17,5 +18,9 @@ Route::get('/', function () {
 
 // V1
 Route::group(['prefix' => 'v1', 'middleware' => ['json', 'security']], function () {
-    // 
+    // Auth 
+    Route::prefix('/auth')->group(function () {
+        Route::post('/register', [AuthController::class, 'register']);
+        Route::post('/login', [AuthController::class, 'login']);
+    });
 });
