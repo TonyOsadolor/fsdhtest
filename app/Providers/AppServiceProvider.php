@@ -16,6 +16,18 @@ class AppServiceProvider extends ServiceProvider
             \App\Contracts\V1\Auth\AuthServiceInterface::class,
             \App\Services\V1\Auth\AuthService::class
         );
+
+        // Bind the HttpClientInterface to its implementation
+        $this->app->bind(
+            \App\Contracts\V1\HttpClient\HttpClientServiceInterface::class,
+            \App\Services\V1\HttpClient\HttpClientService::class
+        );
+
+        // Bind the FsdhServiceInterface to its implementation
+        $this->app->bind(
+            \App\Contracts\V1\Fsdh\FsdhServiceInterface::class,
+            \App\Services\V1\Fsdh\FsdhService::class
+        );
     }
 
     /**
